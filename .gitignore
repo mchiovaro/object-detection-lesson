@@ -9,8 +9,8 @@ outputs/*
 .venv
 
 # unfinished lessons
-notebooks/02_object_tracking_lesson.ipynb
 docs/CORAL_CAM.md
+utils/get_tiaia.py
 
 # misc
 **/__pycache__/
