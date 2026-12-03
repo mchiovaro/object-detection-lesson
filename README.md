@@ -143,44 +143,9 @@ The supplied split does not establish independence by exhibit or recording. So, 
 - [Ultralytics training documentation](https://docs.ultralytics.com/modes/train/)
 - [Ultralytics validation documentation](https://docs.ultralytics.com/modes/val/)
 
-## Lesson 2: Object tracking with TIAIA
+## Lesson 2: Object tracking
 
-`utils/get_tiaia.py` downloads the detection dataset for this lesson.
-`outputs/tiaia/` is reserved for tracking lesson results.
+In this lesson, we explore multi-object tracking. After running a detector and generating bounding boxes per frame, we can use a tracker to link those boxes together across time. We will explore two common trackers, ByteTrack and BoT-SORT. 
 
-### Download TIAIA for the tracking lesson
+We will use the same virtual environment from the first lesson. Simply select the kernel and dive right in!
 
-Use a separate `.venv-download` environment for **Roboflow Python SDK 1.7.3**.
-Roboflow installs `opencv-python-headless`, while the lesson and Ultralytics use
-`opencv-python`. Both provide the same `cv2` module, but
-[OpenCV recommends installing only one variant per environment](https://pypi.org/project/opencv-python/).
-Keeping Roboflow separate avoids that overlap. The main `requirements.txt` is for the data pre-processing and model training environment (and for downloading the Aquarium dataset).
-
-Run these commands from the project folder after creating the main `.venv` above.
-They call the download environment's Python directly, so you do not need to activate
-it or switch away from your lesson environment.
-
-Create a Roboflow account and generate an API key to be set below.
-
-#### macOS or Linux
-
-```bash
-python3.12 -m venv .venv-download
-.venv-download/bin/python -m pip install roboflow==1.7.3
-export ROBOFLOW_API_KEY="your-api-key"
-.venv-download/bin/python utils/get_tiaia.py
-```
-
-#### Windows PowerShell
-
-```powershell
-py -3.12 -m venv .venv-download
-.\.venv-download\Scripts\python.exe -m pip install roboflow==1.7.3
-$env:ROBOFLOW_API_KEY="your-api-key"
-.\.venv-download\Scripts\python.exe utils/get_tiaia.py
-```
-
-This downloads **TIAIA Fish Species v4, dataset version 15**, in YOLOv8 format to
-`data/tiaia/yolo/`. 
-
-Continue the lesson using `.venv` and select its kernel in VS Code.
