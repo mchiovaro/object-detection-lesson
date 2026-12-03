@@ -145,7 +145,20 @@ The supplied split does not establish independence by exhibit or recording. So, 
 
 ## Lesson 2: Object tracking
 
-In this lesson, we explore multi-object tracking. After running a detector and generating bounding boxes per frame, we can use a tracker to link those boxes together across time. We will explore two common trackers, ByteTrack and BoT-SORT. 
+In this lesson, we use a pretrained **YOLO11 nano** detector to follow people across a short video. A detector finds people in each frame; a tracker links those detections across time and assigns IDs. We will compare **ByteTrack** and **BoT-SORT**. No model training for this lesson!
 
-We will use the same virtual environment from the first lesson. Simply select the kernel and dive right in!
+### 1. Set up
 
+Save the video provided in class as `data/people.mp4`. Open `notebooks/02_object_tracking_lesson.ipynb`, select the same `.venv` kernel from Lesson 1, and run the cells in order from the `notebooks/` folder. The pretrained weights download automatically the first time they're used.
+
+### 2. Run and compare trackers
+
+We will run three experiments, changing one setting at a time:
+
+- ByteTrack with a detection confidence threshold of 0.1.
+- ByteTrack with a higher threshold of 0.6.
+- BoT-SORT with the original threshold of 0.1.
+
+The notebook saves videos with bounding boxes and track IDs under `outputs/tracking/` and displays them for comparison. We'll also compare unique IDs, mean track length, and processing FPS. Inspect what happens when people overlap or weaker detections are removed.
+
+Note: These statistics do not measure tracking accuracy, and distinct IDs are not necessarily distinct people. We need ground truth lables to generate metrics that evaluate tracking accuracy (e.g., HOTA).
