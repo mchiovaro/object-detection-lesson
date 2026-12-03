@@ -15,3 +15,8 @@ utils/get_tiaia.py
 # misc
 **/__pycache__/
 .DS_Store
+
+# tiaia example model training files
+scripts/train_model.py
+configs/tiaia/*
+src/*
